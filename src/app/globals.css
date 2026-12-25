@@ -1,0 +1,376 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #1e152a;
+  --surface: #2a1f3a;
+  --slate: #4e6766;
+  --teal: #5ab1bb;
+  --text: #f1eef6;
+  --muted: #b8b0c6;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-slate: var(--slate);
+  --color-teal: var(--teal);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-inter), ui-sans-serif, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--text);
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--teal) 85%, transparent);
+    color: var(--bg);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--teal);
+    outline-offset: 2px;
+  }
+}
+
+/* Soft ambient liquid refraction layer derived strictly from locked tokens */
+.liquid-ambient {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      52rem 36rem at 12% 8%,
+      color-mix(in srgb, var(--slate) 38%, transparent),
+      transparent 72%
+    ),
+    radial-gradient(
+      44rem 34rem at 88% 16%,
+      color-mix(in srgb, var(--teal) 19%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      46rem 36rem at 72% 86%,
+      color-mix(in srgb, var(--slate) 30%, transparent),
+      transparent 72%
+    ),
+    radial-gradient(
+      36rem 28rem at 22% 76%,
+      color-mix(in srgb, var(--teal) 12%, transparent),
+      transparent 68%
+    ),
+    var(--bg);
+}
+
+@layer components {
+  /* Liquid glass panels, containers & structural elements */
+  .liquid-surface {
+    background: linear-gradient(
+      152deg,
+      color-mix(in srgb, var(--text) 8%, transparent) 0%,
+      color-mix(in srgb, var(--surface) 58%, transparent) 42%,
+      color-mix(in srgb, var(--bg) 64%, transparent) 100%
+    );
+    border: 1px solid color-mix(in srgb, var(--text) 15%, transparent);
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, var(--text) 20%, transparent),
+      inset 0 -1px 0 color-mix(in srgb, var(--bg) 42%, transparent),
+      0 18px 42px -20px color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: blur(22px) saturate(148%);
+    -webkit-backdrop-filter: blur(22px) saturate(148%);
+  }
+
+  .liquid-slate {
+    background: linear-gradient(
+      148deg,
+      color-mix(in srgb, var(--slate) 54%, transparent) 0%,
+      color-mix(in srgb, var(--slate) 34%, transparent) 55%,
+      color-mix(in srgb, var(--surface) 48%, transparent) 100%
+    );
+    border: 1px solid color-mix(in srgb, var(--teal) 28%, var(--text) 12%);
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, var(--text) 24%, transparent),
+      inset 0 -1px 0 color-mix(in srgb, var(--bg) 38%, transparent),
+      0 18px 38px -20px color-mix(in srgb, var(--bg) 90%, transparent);
+    backdrop-filter: blur(20px) saturate(150%);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+  }
+
+  .liquid-nav {
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--surface) 64%, transparent) 0%,
+      color-mix(in srgb, var(--bg) 56%, transparent) 100%
+    );
+    border-bottom: 1px solid color-mix(in srgb, var(--text) 14%, transparent);
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, var(--text) 14%, transparent),
+      0 12px 32px -18px color-mix(in srgb, var(--bg) 96%, transparent);
+    backdrop-filter: blur(26px) saturate(165%);
+    -webkit-backdrop-filter: blur(26px) saturate(165%);
+  }
+
+  .liquid-footer-shell {
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--surface) 48%, transparent) 0%,
+      color-mix(in srgb, var(--bg) 78%, transparent) 100%
+    );
+    border-top: 1px solid color-mix(in srgb, var(--text) 14%, transparent);
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text) 16%, transparent);
+    backdrop-filter: blur(24px) saturate(150%);
+    -webkit-backdrop-filter: blur(24px) saturate(150%);
+  }
+
+  .liquid-footer-panel {
+    background: linear-gradient(
+      155deg,
+      color-mix(in srgb, var(--text) 6%, transparent) 0%,
+      color-mix(in srgb, var(--surface) 50%, transparent) 55%,
+      color-mix(in srgb, var(--bg) 52%, transparent) 100%
+    );
+    border: 1px solid color-mix(in srgb, var(--text) 13%, transparent);
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, var(--text) 18%, transparent),
+      0 14px 30px -22px color-mix(in srgb, var(--bg) 95%, transparent);
+    backdrop-filter: blur(18px) saturate(145%);
+    -webkit-backdrop-filter: blur(18px) saturate(145%);
+  }
+
+  .liquid-row {
+    background: color-mix(in srgb, var(--surface) 38%, transparent);
+    border-bottom: 1px solid color-mix(in srgb, var(--text) 10%, transparent);
+    transition: background-color 180ms ease;
+  }
+
+  .liquid-row:hover {
+    background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--slate) 34%, transparent) 0%,
+      color-mix(in srgb, var(--surface) 56%, transparent) 100%
+    );
+  }
+
+  .liquid-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    border-radius: 9999px;
+    background: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--text) 11%, transparent) 0%,
+      color-mix(in srgb, var(--surface) 58%, transparent) 100%
+    );
+    border: 1px solid color-mix(in srgb, var(--text) 18%, transparent);
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text) 20%, transparent);
+    backdrop-filter: blur(12px) saturate(140%);
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
+    color: var(--text);
+  }
+
+  .liquid-chip-teal {
+    background: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--teal) 26%, transparent) 0%,
+      color-mix(in srgb, var(--slate) 42%, transparent) 100%
+    );
+    border-color: color-mix(in srgb, var(--teal) 48%, transparent);
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text) 26%, transparent);
+    color: var(--text);
+  }
+
+  .liquid-input {
+    background: linear-gradient(
+      145deg,
+      color-mix(in srgb, var(--bg) 52%, transparent) 0%,
+      color-mix(in srgb, var(--surface) 52%, transparent) 100%
+    );
+    border: 1px solid color-mix(in srgb, var(--text) 16%, transparent);
+    box-shadow:
+      inset 0 1px 2px color-mix(in srgb, var(--bg) 50%, transparent),
+      inset 0 -1px 0 color-mix(in srgb, var(--text) 12%, transparent);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    color: var(--text);
+  }
+
+  .liquid-input::placeholder {
+    color: var(--muted);
+  }
+
+  .liquid-input:focus {
+    border-color: color-mix(in srgb, var(--teal) 72%, transparent);
+    outline: 2px solid color-mix(in srgb, var(--teal) 32%, transparent);
+    outline-offset: 0;
+  }
+
+  /* Liquid transparency sheen applied to ALL interactive buttons & pill controls */
+  .liquid-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    overflow: hidden;
+    isolation: isolate;
+    cursor: pointer;
+    backdrop-filter: blur(18px) saturate(158%);
+    -webkit-backdrop-filter: blur(18px) saturate(158%);
+    transition:
+      transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 180ms ease,
+      box-shadow 180ms ease,
+      background-color 180ms ease,
+      color 180ms ease;
+  }
+
+  .liquid-btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+      115deg,
+      transparent 18%,
+      color-mix(in srgb, var(--text) 24%, transparent) 48%,
+      transparent 78%
+    );
+    transform: translateX(-115%);
+    transition: transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+
+  .liquid-btn:hover::before,
+  .liquid-btn:focus-visible::before {
+    transform: translateX(115%);
+  }
+
+  .liquid-btn:active {
+    transform: translateY(0) scale(0.985);
+  }
+
+  .liquid-btn-primary {
+    background: linear-gradient(
+      138deg,
+      color-mix(in srgb, var(--teal) 92%, var(--text) 8%) 0%,
+      color-mix(in srgb, var(--teal) 82%, transparent) 100%
+    );
+    border: 1px solid color-mix(in srgb, var(--text) 38%, var(--teal) 62%);
+    box-shadow:
+      inset 0 1px 1px color-mix(in srgb, var(--text) 52%, transparent),
+      inset 0 -2px 6px color-mix(in srgb, var(--slate) 38%, transparent),
+      0 10px 26px -12px color-mix(in srgb, var(--teal) 52%, transparent);
+    color: var(--bg);
+    font-weight: 600;
+  }
+
+  .liquid-btn-primary:hover {
+    transform: translateY(-1px);
+    background: linear-gradient(
+      138deg,
+      color-mix(in srgb, var(--teal) 84%, var(--text) 16%) 0%,
+      color-mix(in srgb, var(--teal) 90%, transparent) 100%
+    );
+    box-shadow:
+      inset 0 1px 1px color-mix(in srgb, var(--text) 62%, transparent),
+      0 14px 30px -12px color-mix(in srgb, var(--teal) 65%, transparent);
+  }
+
+  .liquid-btn-secondary {
+    background: linear-gradient(
+      142deg,
+      color-mix(in srgb, var(--slate) 68%, transparent) 0%,
+      color-mix(in srgb, var(--slate) 44%, transparent) 100%
+    );
+    border: 1px solid color-mix(in srgb, var(--text) 22%, transparent);
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, var(--text) 28%, transparent),
+      inset 0 -1px 0 color-mix(in srgb, var(--bg) 36%, transparent),
+      0 10px 22px -14px color-mix(in srgb, var(--bg) 92%, transparent);
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .liquid-btn-secondary:hover {
+    transform: translateY(-1px);
+    border-color: color-mix(in srgb, var(--teal) 56%, transparent);
+    background: linear-gradient(
+      142deg,
+      color-mix(in srgb, var(--slate) 80%, transparent) 0%,
+      color-mix(in srgb, var(--teal) 26%, var(--slate) 40%) 100%
+    );
+  }
+
+  .liquid-btn-ghost {
+    background: linear-gradient(
+      142deg,
+      color-mix(in srgb, var(--text) 7%, transparent) 0%,
+      color-mix(in srgb, var(--surface) 44%, transparent) 100%
+    );
+    border: 1px solid color-mix(in srgb, var(--text) 14%, transparent);
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text) 14%, transparent);
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .liquid-btn-ghost:hover {
+    color: var(--text);
+    border-color: color-mix(in srgb, var(--teal) 44%, transparent);
+    background: linear-gradient(
+      142deg,
+      color-mix(in srgb, var(--teal) 16%, transparent) 0%,
+      color-mix(in srgb, var(--surface) 58%, transparent) 100%
+    );
+  }
+
+  .liquid-btn-active {
+    background: linear-gradient(
+      142deg,
+      color-mix(in srgb, var(--teal) 32%, transparent) 0%,
+      color-mix(in srgb, var(--slate) 54%, transparent) 100%
+    );
+    border: 1px solid color-mix(in srgb, var(--teal) 60%, transparent);
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, var(--text) 32%, transparent),
+      0 8px 20px -12px color-mix(in srgb, var(--teal) 45%, transparent);
+    color: var(--text);
+    font-weight: 600;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .liquid-btn,
+  .liquid-btn::before,
+  .liquid-row {
+    transition: none;
+  }
+
+  .liquid-btn::before {
+    display: none;
+  }
+}
