@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { communityConfig } from "@/config/community";
+import type { AuthMeResponse, PublicUser } from "@/lib/auth/types";
 import { BrandMark } from "./BrandMark";
 import { DiscordIcon } from "./Icons";
 
@@ -17,6 +18,33 @@ function isRouteActive(pathname: string, href: string): boolean {
 export function SiteHeader() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [currentUser, setCurrentUser] = useState<PublicUser | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    const loadSession = () => {
+      fetch("/api/auth/me", { cache: "no-store" })
+        .then(async (res) => {
+          if (!res.ok) return null;
+          return (await res.json()) as AuthMeResponse;
+        })
+        .then((data) => {
+          if (active) setCurrentUser(data?.user ?? null);
+        })
+        .catch(() => {
+          if (active) setCurrentUser(null);
+        });
+    };
+
+    loadSession();
+    window.addEventListener("pvsg-auth-change", loadSession);
+    return () => {
+      active = false;
+      window.removeEventListener("pvsg-auth-change", loadSession);
+    };
+  }, []);
+
+  const loginActive = isRouteActive(pathname, "/login");
 
   return (
     <header className="liquid-nav sticky top-0 z-40">
@@ -52,6 +80,16 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <Link
+            href="/login"
+            aria-current={loginActive ? "page" : undefined}
+            className={`liquid-btn hidden rounded-full px-4 py-2 text-sm whitespace-nowrap sm:inline-flex ${
+              loginActive ? "liquid-btn-active" : "liquid-btn-secondary"
+            }`}
+          >
+            {currentUser ? `@${currentUser.username}` : "Log In"}
+          </Link>
+
           <a
             href={communityConfig.discordInviteUrl}
             target="_blank"
@@ -108,11 +146,21 @@ export function SiteHeader() {
                 </Link>
               );
             })}
+            <Link
+              href="/login"
+              onClick={() => setMobileOpen(false)}
+              aria-current={loginActive ? "page" : undefined}
+              className={`liquid-btn mt-1 w-full rounded-xl px-4 py-2.5 text-sm ${
+                loginActive ? "liquid-btn-active" : "liquid-btn-secondary"
+              }`}
+            >
+              {currentUser ? `Account (@${currentUser.username})` : "Log In"}
+            </Link>
             <a
               href={communityConfig.discordInviteUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="liquid-btn liquid-btn-primary mt-1 w-full rounded-xl px-4 py-3 text-sm"
+              className="liquid-btn liquid-btn-primary w-full rounded-xl px-4 py-3 text-sm"
             >
               <DiscordIcon className="h-4 w-4" />
               Join the Discord

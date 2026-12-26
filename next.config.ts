@@ -7,7 +7,20 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
-        source: "/((?!_next/static|_next/image|icon\\.svg).*)",
+        source: "/api/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "no-store, private, max-age=0",
+          },
+          {
+            key: "Netlify-CDN-Cache-Control",
+            value: "no-store",
+          },
+        ],
+      },
+      {
+        source: "/((?!api|_next/static|_next/image|icon\\.svg).*)",
         headers: [
           {
             key: "Cache-Control",
