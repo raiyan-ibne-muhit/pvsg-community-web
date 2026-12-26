@@ -1,24 +1,26 @@
 import type { NextRequest } from "next/server";
 import {
-  clearSessionCookie,
+  DISCORD_SESSION_COOKIE,
+  isHttpsRequest,
   isSameOriginRequest,
-  jsonNoStore,
-  readSessionTokenFromRequest,
-} from "@/lib/auth/http";
-import { revokeSessionToken } from "@/lib/auth/store";
+  noStoreJson,
+} from "@/lib/discord";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export async function POST(request: NextRequest) {
   if (!isSameOriginRequest(request)) {
-    return jsonNoStore({ message: "Cross-origin requests are not allowed." }, { status: 403 });
+    return noStoreJson({ message: "Cross-origin requests are not allowed." }, { status: 403 });
   }
 
-  const token = readSessionTokenFromRequest(request);
-  revokeSessionToken(token);
-
-  const response = jsonNoStore({ message: "Signed out." });
-  clearSessionCookie(response);
+  const response = noStoreJson({ message: "Signed out of Discord session." });
+  response.cookies.set(DISCORD_SESSION_COOKIE, "", {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: isHttpsRequest(request),
+    path: "/",
+    maxAge: 0,
+  });
   return response;
 }

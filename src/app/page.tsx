@@ -3,6 +3,7 @@ import { communityConfig } from "@/config/community";
 import { communityEvents } from "@/data/events";
 import { communityFeeds } from "@/data/feeds";
 import { formatEventDate, formatEventTime, formatShortDate } from "@/lib/date";
+import { DiscordServerCard } from "@/components/DiscordServerCard";
 import { ArrowRightIcon, DiscordIcon } from "@/components/Icons";
 
 export default function HomePage() {
@@ -38,26 +39,26 @@ export default function HomePage() {
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <a
-              href={communityConfig.discordInviteUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/api/auth/discord"
               className="liquid-btn liquid-btn-primary rounded-full px-6 py-3 text-sm sm:text-base"
             >
               <DiscordIcon className="h-4 w-4 sm:h-5 sm:w-5" />
+              Sign in with Discord
+            </a>
+            <a
+              href={communityConfig.discordInviteUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="liquid-btn liquid-btn-secondary rounded-full px-6 py-3 text-sm sm:text-base"
+            >
               Join the Discord
             </a>
             <Link
               href="/events"
-              className="liquid-btn liquid-btn-secondary rounded-full px-6 py-3 text-sm sm:text-base"
+              className="liquid-btn liquid-btn-ghost rounded-full px-5 py-3 text-sm text-text sm:text-base"
             >
               View Events
               <ArrowRightIcon className="h-4 w-4" />
-            </Link>
-            <Link
-              href="/tierboard"
-              className="liquid-btn liquid-btn-ghost rounded-full px-5 py-3 text-sm text-text sm:text-base"
-            >
-              Tier Board
             </Link>
           </div>
         </div>
@@ -113,6 +114,9 @@ export default function HomePage() {
           )}
         </aside>
       </section>
+
+      {/* Live Discord Server State */}
+      <DiscordServerCard />
 
       {/* Latest News: Recent moderator announcements */}
       <section aria-labelledby="latest-news-heading">

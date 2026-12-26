@@ -14,20 +14,22 @@ All community metadata is centralized in `src/config/community.ts` so swapping v
 - HTML5, CSS3, JavaScript, TypeScript (`strict: true`)
 - Next.js 15 (App Router), React 19, Node.js 22
 - Tailwind CSS v4 (`@theme inline` in `src/app/globals.css`)
-- Client-side RSVP persistence via `localStorage` (`src/lib/rsvp-store.ts`) for the public Phase 0–2 build
-- Server-side auth routes (`/api/auth/*`) using Node.js `crypto` (`scrypt` + HMAC-signed `HttpOnly` cookies + CSPRNG hashed 6-digit OTP verification) with preview-memory fallback until `DATABASE_URL` (Neon/PostgreSQL) is wired in
+- Client-side RSVP persistence via `localStorage` (`src/lib/rsvp-store.ts`) for the public build
+- Discord OAuth2 authorization (`"Sign in with Discord"`) with stateless HMAC-SHA256 signed `HttpOnly` session cookies (`src/lib/discord.ts`) and live Discord server state via Discord's public Invite & Widget APIs (`/api/discord/status`)
 
 ## 3. Strict Route Scope
-Public routes & auth routes:
-- `/` — Home (overview, Next Match Night card, Latest News, primary "Join the Discord" CTA)
+Public routes & Discord integration routes:
+- `/` — Home (overview, live Discord server state card, Next Match Night card, Latest News, "Sign in with Discord" + "Join the Discord" CTAs)
 - `/events` — Events (Upcoming/Past toggle, interactive RSVP with live state & count)
 - `/tierboard` — Accessible, sortable data table (`Rank`, `Player`, `Division`, `Points / Score`, `Wins / Matches`) with `aria-sort` and `tabular-nums`
 - `/feeds` — Chronological moderator announcements with date, author/role, and clear typography
 - `/about` — Concise community overview, how match nights work, and numbered community rules
-- `/login` — Sign in (`Email or Phone Number` + `Password`), Create Account (`Email`, `Phone number`, `Password`, `Username`, `Name`, `DOB` 10+, `Address`), and Email + Phone 6-digit verification panel
-- `/api/auth/{register,login,logout,me,verify,resend-code}` — Dynamic `no-store` auth & verification API handlers
+- `/login` — "Sign in with Discord" authorization status, server membership check, and live Discord server state
+- `/api/auth/discord` & `/api/auth/discord/callback` — Discord OAuth2 redirect + callback (CSRF `state` protected, `no-store`)
+- `/api/auth/me` & `/api/auth/logout` — Current Discord session info and sign-out (`no-store`)
+- `/api/discord/status` — Live Discord server status proxy (60s durable Netlify edge cache)
 
-**Do NOT add** games pages/filters, chat rooms, forums, clip galleries, store pages, or unrequested widgets without explicit approval.
+**Do NOT add** password/email/OTP login forms, games pages/filters, chat rooms, forums, clip galleries, store pages, or unrequested widgets without explicit approval.
 
 ## 4. Locked Design System
 Exact CSS custom properties defined in `src/app/globals.css` and mapped into Tailwind v4 `@theme inline`:
@@ -66,12 +68,10 @@ Exact CSS custom properties defined in `src/app/globals.css` and mapped into Tai
 | Tierboard Standings | 15 sample players | `src/data/standings.ts` | Placeholder |
 | Moderator Feeds | 6 sample announcements | `src/data/feeds.ts` | Placeholder |
 | Brand Mark & Favicon | Geometric `PvsG` SVG monogram | `src/components/BrandMark.tsx`, `src/app/icon.svg` | Placeholder |
-| Auth Store & OTP Delivery | Preview in-memory store & preview code banner (Resend/Twilio hooks ready) | `src/lib/auth/store.ts`, `src/lib/auth/delivery.ts` | Placeholder until `DATABASE_URL` + provider keys are configured |
 
 ## 7. Database Migrations
-PostgreSQL 15+ migrations live in `netlify/database/migrations/`:
+PostgreSQL 15+ schema migration lives in `netlify/database/migrations/`:
 - `20261226100000_init_pvsg_schema.sql` — users, posts, comments, reactions, roles, permissions, role_permissions, user_roles, notifications
-- `20261226103500_add_auth_and_verification.sql` — phone/password/DOB (10+ trigger)/address/verification columns, `verification_codes`, `sessions`
 
 ## 8. Commands
 ```bash
