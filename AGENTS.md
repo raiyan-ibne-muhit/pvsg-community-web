@@ -72,6 +72,7 @@ Exact CSS custom properties defined in `src/app/globals.css` and mapped into Tai
 ## 7. Database Migrations
 PostgreSQL 15+ schema migration lives in `netlify/database/migrations/`:
 - `20261226100000_init_pvsg_schema.sql` — users, posts, comments, reactions, roles, permissions, role_permissions, user_roles, notifications
+- `20261226103500_add_auth_and_verification.sql` — auth/profile columns on users, verification_codes, sessions. Already applied to production: never edit or delete; change the schema with a new migration
 
 ## 8. Commands
 ```bash
