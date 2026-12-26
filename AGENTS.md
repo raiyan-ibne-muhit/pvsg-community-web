@@ -70,8 +70,9 @@ Exact CSS custom properties defined in `src/app/globals.css` and mapped into Tai
 | Brand Mark & Favicon | Geometric `PvsG` SVG monogram | `src/components/BrandMark.tsx`, `src/app/icon.svg` | Placeholder |
 
 ## 7. Database Migrations
-PostgreSQL 15+ schema migration lives in `netlify/database/migrations/`:
+PostgreSQL 15+ schema migrations live in `netlify/database/migrations/`:
 - `20261226100000_init_pvsg_schema.sql` — users, posts, comments, reactions, roles, permissions, role_permissions, user_roles, notifications
+- `20261226103500_add_auth_and_verification.sql` — auth credentials, profile fields, verification codes, server-side sessions
 
 ## 8. Commands
 ```bash
