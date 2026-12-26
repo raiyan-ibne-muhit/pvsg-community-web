@@ -83,9 +83,9 @@ export const communityConfig: CommunityConfig = {
       {
         id: "phone",
         label: "Phone",
-        display: "+880 1700-000000",
-        href: "tel:+8801700000000",
-        isPlaceholder: true,
+        display: "+8801402517833",
+        href: "tel:+8801402517833",
+        isPlaceholder: false,
       },
     ],
   },

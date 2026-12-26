@@ -60,7 +60,6 @@ Exact CSS custom properties defined in `src/app/globals.css` and mapped into Tai
 | Reddit URL | `https://reddit.com/r/pvsgcommunity` | `src/config/community.ts` | Placeholder |
 | Twitch URL | `https://twitch.tv/pvsgcommunity` | `src/config/community.ts` | Placeholder |
 | Support Gmail | `contact.pvsgcommunity@gmail.com` | `src/config/community.ts` | Placeholder |
-| Support Phone | `+880 1700-000000` | `src/config/community.ts` | Placeholder |
 | Match Night Schedule | `Friday–Sunday evenings, 8:00 PM BST (UTC+6)` | `src/config/community.ts` | Placeholder |
 | Events Data | 9 sample events (Minecraft, Roblox, Among Us) | `src/data/events.ts` | Placeholder |
 | Tierboard Standings | 15 sample players across 3 games | `src/data/standings.ts` | Placeholder |
