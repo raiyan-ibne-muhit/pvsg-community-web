@@ -1,12 +1,12 @@
 # AGENTS.md — PvsG Community Web Contract
 
-This document defines the non-negotiable design, scope, architecture, and placeholder rules for `pvsg-community-web`. Every change must comply with it.
+This document defines the design, scope, architecture, and placeholder rules for `pvsg-community-web`. Every change must comply with it.
 
 ## 1. Core Inputs
 - **Community Name:** PvsG Community
-- **Main Games:** Minecraft, Roblox, Among Us
 - **Discord Invite URL:** `https://discord.gg/8XyuRaN2Hq`
 - **YouTube Channel:** `https://youtube.com/@playervsgamer1`
+- **Support Phone:** `+8801402517833`
 
 All community metadata is centralized in `src/config/community.ts` so swapping values requires a single edit.
 
@@ -18,15 +18,13 @@ All community metadata is centralized in `src/config/community.ts` so swapping v
 
 ## 3. Strict Route Scope
 Public routes only (Phase 3 moderator area is planned, not yet implemented):
-- `/` — Home (overview, games showcase, match night schedule, Latest News, primary "Join the Discord" CTA)
-- `/events` — Events (Upcoming/Past toggle, game filter, interactive RSVP with live state & count)
-- `/games` — Games directory linking to dedicated hubs
-- `/games/[slug]` — Dedicated hub per main game (`minecraft`, `roblox`, `among-us`) showing **only** that game's upcoming/past events and current standings
-- `/tierboard` — Accessible, sortable data table (`Rank`, `Player`, `Game / Division`, `Points / Score`, `Wins / Matches`) with `aria-sort` and `tabular-nums`
+- `/` — Home (overview, Next Match Night card, Latest News, primary "Join the Discord" CTA)
+- `/events` — Events (Upcoming/Past toggle, interactive RSVP with live state & count)
+- `/tierboard` — Accessible, sortable data table (`Rank`, `Player`, `Division`, `Points / Score`, `Wins / Matches`) with `aria-sort` and `tabular-nums`
 - `/feeds` — Chronological moderator announcements with date, author/role, and clear typography
 - `/about` — Concise community overview, how match nights work, and numbered community rules
 
-**Do NOT add** user profile pages, chat rooms, forums, clip galleries, store pages, or unrequested widgets without explicit approval.
+**Do NOT add** games pages/filters, user profile pages, chat rooms, forums, clip galleries, store pages, or unrequested widgets without explicit approval.
 
 ## 4. Locked Design System
 Exact CSS custom properties defined in `src/app/globals.css` and mapped into Tailwind v4 `@theme inline`:
@@ -47,9 +45,9 @@ Exact CSS custom properties defined in `src/app/globals.css` and mapped into Tai
 - **Accessible contrast:** Use `#1e152a` text on high-opacity `--teal` primary buttons; use `#f1eef6` on dark `--surface` / `--slate` liquid containers.
 
 ## 5. Footer Structure (3 Separate Parts)
-1. **Go to:** Home, Events, Games, Tier Board, Feeds, About
+1. **Go to:** Home, Events, Tier Board, Feeds, About
 2. **Platforms:** YouTube (`https://youtube.com/@playervsgamer1`), Facebook, X, Instagram, Reddit, Twitch
-3. **Support:** Gmail, Phone
+3. **Support:** Gmail, Phone (`+8801402517833`)
 
 ## 6. Active Placeholders
 | Field | Current Value | File | Status |
@@ -61,8 +59,8 @@ Exact CSS custom properties defined in `src/app/globals.css` and mapped into Tai
 | Twitch URL | `https://twitch.tv/pvsgcommunity` | `src/config/community.ts` | Placeholder |
 | Support Gmail | `contact.pvsgcommunity@gmail.com` | `src/config/community.ts` | Placeholder |
 | Match Night Schedule | `Friday–Sunday evenings, 8:00 PM BST (UTC+6)` | `src/config/community.ts` | Placeholder |
-| Events Data | 9 sample events (Minecraft, Roblox, Among Us) | `src/data/events.ts` | Placeholder |
-| Tierboard Standings | 15 sample players across 3 games | `src/data/standings.ts` | Placeholder |
+| Events Data | 9 sample events | `src/data/events.ts` | Placeholder |
+| Tierboard Standings | 15 sample players | `src/data/standings.ts` | Placeholder |
 | Moderator Feeds | 6 sample announcements | `src/data/feeds.ts` | Placeholder |
 | Brand Mark & Favicon | Geometric `PvsG` SVG monogram | `src/components/BrandMark.tsx`, `src/app/icon.svg` | Placeholder |
 

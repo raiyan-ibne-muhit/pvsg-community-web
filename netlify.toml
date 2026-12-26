@@ -8,13 +8,6 @@
   NODE_VERSION = "22"
 
 [[headers]]
-  for = "/images/*"
-  [headers.values]
-    Cache-Control = "public, max-age=604800, stale-while-revalidate=2592000"
-    Netlify-CDN-Cache-Control = "public, s-maxage=31536000, must-revalidate"
-    Netlify-Cache-Tag = "pvsg-assets"
-
-[[headers]]
   for = "/icon.svg"
   [headers.values]
     Cache-Control = "public, max-age=604800, stale-while-revalidate=2592000"

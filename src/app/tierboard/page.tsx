@@ -5,7 +5,7 @@ import { TierboardTable } from "@/components/TierboardTable";
 
 export const metadata: Metadata = {
   title: "Tier Board",
-  description: `Sortable player standings and division points across Minecraft, Roblox, and Among Us in ${communityConfig.name}.`,
+  description: `Sortable player standings and division points in ${communityConfig.name}.`,
 };
 
 export default function TierboardPage() {
@@ -19,8 +19,8 @@ export default function TierboardPage() {
           Tier Board
         </h1>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
-          Track community standings across Minecraft, Roblox, and Among Us. Select any column
-          header to sort ascending or descending, or filter down to a single game.
+          Track community standings, divisions, and match records. Select any column header to sort
+          ascending or descending.
         </p>
       </header>
 

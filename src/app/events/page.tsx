@@ -5,7 +5,7 @@ import { EventsBrowser } from "@/components/EventsBrowser";
 
 export const metadata: Metadata = {
   title: "Events",
-  description: `Browse upcoming and past ${communityConfig.name} match nights for Minecraft, Roblox, and Among Us.`,
+  description: `Browse upcoming and past ${communityConfig.name} weekend match nights and reserve your spot.`,
 };
 
 export default function EventsPage() {
@@ -19,8 +19,8 @@ export default function EventsPage() {
           Community Events
         </h1>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
-          Switch between upcoming match nights and past recaps, filter by game, and reserve your
-          spot. RSVPs save locally in this browser for the public build before Discord check-in.
+          Switch between upcoming match nights and past recaps, and reserve your spot. RSVPs save
+          locally in this browser for the public build before Discord check-in.
         </p>
       </header>
 

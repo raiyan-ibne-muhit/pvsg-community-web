@@ -85,7 +85,7 @@ export default function AboutPage() {
             Ready to queue for the next round?
           </h2>
           <p className="mt-1.5 text-sm text-text/85">
-            Hop into Discord to pick your game role and get notified when lobbies open.
+            Hop into Discord to check in early and get notified when weekend rounds open.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-3">

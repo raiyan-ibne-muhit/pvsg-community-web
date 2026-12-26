@@ -1,41 +1,25 @@
-import Link from "next/link";
-import { getGameName } from "@/config/community";
 import { formatEventDate, formatEventTime } from "@/lib/date";
 import type { CommunityEvent } from "@/types/community";
 import { RsvpControl } from "./RsvpControl";
 
 interface EventCardProps {
   event: CommunityEvent;
-  showGameLink?: boolean;
 }
 
-export function EventCard({ event, showGameLink = true }: EventCardProps) {
-  const gameName = getGameName(event.game);
+export function EventCard({ event }: EventCardProps) {
   const isUpcoming = event.status === "upcoming";
 
   return (
     <article className="liquid-surface flex flex-col justify-between rounded-2xl p-6">
       <div>
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-2">
-            {showGameLink ? (
-              <Link
-                href={`/games/${event.game}`}
-                className="liquid-btn liquid-btn-ghost rounded-full px-3 py-1 text-xs font-medium text-text"
-              >
-                {gameName}
-              </Link>
-            ) : (
-              <span className="liquid-chip px-3 py-1 text-xs font-medium">{gameName}</span>
-            )}
-            <span
-              className={`liquid-chip px-3 py-1 text-xs font-medium ${
-                isUpcoming ? "liquid-chip-teal" : ""
-              }`}
-            >
-              {isUpcoming ? "Upcoming" : "Completed"}
-            </span>
-          </div>
+          <span
+            className={`liquid-chip px-3 py-1 text-xs font-medium ${
+              isUpcoming ? "liquid-chip-teal" : ""
+            }`}
+          >
+            {isUpcoming ? "Upcoming" : "Completed"}
+          </span>
           <span className="tabular-nums text-xs font-medium text-muted">
             Host: <span className="text-text">{event.host}</span>
           </span>
@@ -61,7 +45,7 @@ export function EventCard({ event, showGameLink = true }: EventCardProps) {
         </dl>
 
         <p className="mt-3 text-xs text-muted">
-          Lobby: <span className="text-text">{event.serverOrLobby}</span>
+          Channel: <span className="text-text">{event.sessionChannel}</span>
         </p>
       </div>
 

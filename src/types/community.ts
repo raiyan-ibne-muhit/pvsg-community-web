@@ -1,5 +1,3 @@
-export type GameSlug = "minecraft" | "roblox" | "among-us";
-
 export type EventStatus = "upcoming" | "past";
 
 export interface NavItem {
@@ -21,18 +19,6 @@ export interface SupportContact {
   display: string;
   href: string;
   isPlaceholder: boolean;
-}
-
-export interface GameMeta {
-  slug: GameSlug;
-  name: string;
-  tagline: string;
-  description: string;
-  modes: string[];
-  matchDay: string;
-  sessionFormat: string;
-  imageSrc: string;
-  imageAlt: string;
 }
 
 export interface CommunityRule {
@@ -60,7 +46,6 @@ export interface CommunityConfig {
     platforms: PlatformLink[];
     support: SupportContact[];
   };
-  games: GameMeta[];
   matchNightSteps: MatchNightStep[];
   rules: CommunityRule[];
 }
@@ -68,11 +53,10 @@ export interface CommunityConfig {
 export interface CommunityEvent {
   id: string;
   title: string;
-  game: GameSlug;
   status: EventStatus;
   startsAtIso: string;
   format: string;
-  serverOrLobby: string;
+  sessionChannel: string;
   summary: string;
   host: string;
   capacity: number;
@@ -83,7 +67,6 @@ export interface CommunityEvent {
 export interface StandingEntry {
   id: string;
   player: string;
-  game: GameSlug;
   division: string;
   points: number;
   wins: number;
@@ -99,5 +82,4 @@ export interface FeedPost {
   category: "Schedule" | "Tournament" | "Update" | "Community";
   summary: string;
   body: string[];
-  relatedGame?: GameSlug;
 }

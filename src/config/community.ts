@@ -1,11 +1,11 @@
-import type { CommunityConfig, GameMeta, GameSlug } from "@/types/community";
+import type { CommunityConfig } from "@/types/community";
 
 export const communityConfig: CommunityConfig = {
   name: "PvsG Community",
   shortName: "PvsG",
-  tagline: "Organized weekend match nights for Minecraft, Roblox, and Among Us.",
+  tagline: "Organized weekend match nights, live events, and community standings.",
   overview:
-    "PvsG Community brings players together for reliable, moderated match nights without the clutter. Pick your game, check the schedule, RSVP your seat, and jump straight into Discord voice lobbies when the round starts.",
+    "PvsG Community brings players together for reliable, moderated weekend sessions without the clutter. Check the schedule, RSVP your seat, track standings on the Tier Board, and jump straight into Discord voice channels when a round starts.",
   discordInviteUrl: "https://discord.gg/8XyuRaN2Hq",
   // Placeholder schedule until finalized by moderators (tracked in AGENTS.md)
   scheduleSummary: "Friday–Sunday evenings, 8:00 PM BST",
@@ -14,7 +14,6 @@ export const communityConfig: CommunityConfig = {
   primaryNav: [
     { label: "Home", href: "/" },
     { label: "Events", href: "/events" },
-    { label: "Games", href: "/games" },
     { label: "Tier Board", href: "/tierboard" },
     { label: "Feeds", href: "/feeds" },
     { label: "About", href: "/about" },
@@ -23,7 +22,6 @@ export const communityConfig: CommunityConfig = {
     goTo: [
       { label: "Home", href: "/" },
       { label: "Events", href: "/events" },
-      { label: "Games", href: "/games" },
       { label: "Tier Board", href: "/tierboard" },
       { label: "Feeds", href: "/feeds" },
       { label: "About", href: "/about" },
@@ -89,59 +87,21 @@ export const communityConfig: CommunityConfig = {
       },
     ],
   },
-  games: [
-    {
-      slug: "minecraft",
-      name: "Minecraft",
-      tagline: "Survival builds, team Bedwars brackets, and weekend SMP raids.",
-      description:
-        "Our Minecraft hub coordinates Java & Bedrock-friendly community sessions featuring timed build challenges, balanced PvP brackets, and long-running seasonal SMP goals.",
-      modes: ["Bedwars 4v4", "Build Battle", "Seasonal SMP"],
-      matchDay: "Fridays · 8:00 PM BST",
-      sessionFormat: "Best-of-3 rounds, moderated lobby queue",
-      imageSrc: "/images/game-minecraft.jpg",
-      imageAlt: "Twilight floating voxel islands connected by stone bridges and teal lanterns",
-    },
-    {
-      slug: "roblox",
-      name: "Roblox",
-      tagline: "Custom obby speedruns, team arena clashes, and rotating party nights.",
-      description:
-        "Fast-paced private server nights across curated Roblox experiences. Rounds stay short, brackets rotate fairly, and standings reward both speedrun consistency and arena wins.",
-      modes: ["Obby Time Trials", "Arena Clash", "Party Rotation"],
-      matchDay: "Saturdays · 8:00 PM BST",
-      sessionFormat: "Private server heats + top-8 final",
-      imageSrc: "/images/game-roblox.jpg",
-      imageAlt: "Sleek translucent obstacle course platforms glowing with teal checkpoints above clouds at dusk",
-    },
-    {
-      slug: "among-us",
-      name: "Among Us",
-      tagline: "Voice-checked deduction lobbies and high-tempo Hide-and-Seek specials.",
-      description:
-        "Structured 10–15 player deduction sessions with strict mute discipline during task phases and balanced lobby rules. Newcomers and sharp detectives share the same rotation.",
-      modes: ["Classic Deduction", "Hide & Seek", "Custom Settings"],
-      matchDay: "Sundays · 8:30 PM BST",
-      sessionFormat: "4-game rotating lobby block with voice check",
-      imageSrc: "/images/game-among-us.jpg",
-      imageAlt: "Orbital space station corridor with frosted glass panels and glowing teal diagnostic consoles",
-    },
-  ],
   matchNightSteps: [
     {
-      title: "Pick a match and RSVP",
+      title: "Pick an event and RSVP",
       detail:
-        "Open the Events page, filter by Minecraft, Roblox, or Among Us, and claim your slot so hosts know the expected lobby headcount.",
+        "Open the Events page, browse upcoming weekend sessions, and claim your slot so hosts know the expected headcount.",
     },
     {
       title: "Check in on Discord 15 minutes early",
       detail:
-        "Join the PvsG Discord server before start time to pick up the session role, confirm your in-game name, and receive private server details.",
+        "Join the PvsG Discord server before start time to pick up the session role, confirm your display name, and receive invite details.",
     },
     {
       title: "Play balanced, moderated rounds",
       detail:
-        "A designated host calls out rules, lobby codes, and map rotations. Voice channels follow mute discipline when rounds require it.",
+        "A designated host calls out rules, room codes, and round rotations. Voice channels follow clear turn and mute discipline.",
     },
     {
       title: "Scores land on the Tier Board",
@@ -151,14 +111,14 @@ export const communityConfig: CommunityConfig = {
   ],
   rules: [
     {
-      title: "Respect every player in chat and voice",
+      title: "Respect every member in chat and voice",
       description:
-        "Keep banter lighthearted. Harassment, slurs, personal attacks, and targeted toxicity result in immediate removal from the lobby.",
+        "Keep banter lighthearted. Harassment, slurs, personal attacks, and targeted toxicity result in immediate removal from the session.",
     },
     {
       title: "Play clean — zero cheats or exploits",
       description:
-        "Hacked clients, macros, stream-sniping, ghosting during Among Us rounds, and intentional bug abuse forfeit match points.",
+        "Unauthorized tools, macros, stream-sniping, rule evasion, and intentional bug abuse forfeit match points.",
     },
     {
       title: "Honor RSVP spots and check-in times",
@@ -166,27 +126,19 @@ export const communityConfig: CommunityConfig = {
         "If you cannot make a session you reserved, cancel your RSVP ahead of time so waitlisted players can rotate in smoothly.",
     },
     {
-      title: "Follow host mute and lobby instructions",
+      title: "Follow host mute and room instructions",
       description:
-        "Stay muted during active deduction phases, keep mics clear during meetings, and avoid spamming server chat or soundboards.",
+        "Stay muted when rounds require quiet, keep mics clear during breaks, and avoid spamming chat or soundboards.",
     },
     {
-      title: "Keep usernames and builds community-friendly",
+      title: "Keep usernames and shared media community-friendly",
       description:
-        "Display names, Minecraft builds, Roblox avatars, and shared screenshots must stay appropriate for a broad gaming community.",
+        "Display names, avatars, and shared screenshots must stay appropriate for a broad community audience.",
     },
     {
       title: "Handle disputes calmly through moderators",
       description:
-        "If a scoring call or lobby incident feels wrong, message a moderator on Discord with round details instead of arguing mid-match.",
+        "If a scoring call or incident feels wrong, message a moderator on Discord with round details instead of arguing mid-session.",
     },
   ],
 };
-
-export function getGameBySlug(slug: string): GameMeta | undefined {
-  return communityConfig.games.find((game) => game.slug === slug);
-}
-
-export function getGameName(slug: GameSlug): string {
-  return getGameBySlug(slug)?.name ?? slug;
-}

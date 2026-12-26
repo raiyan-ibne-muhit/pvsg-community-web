@@ -1,6 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
-import { communityConfig, getGameName } from "@/config/community";
+import { communityConfig } from "@/config/community";
 import { communityEvents } from "@/data/events";
 import { communityFeeds } from "@/data/feeds";
 import { formatEventDate, formatEventTime, formatShortDate } from "@/lib/date";
@@ -22,7 +21,7 @@ export default function HomePage() {
         <div className="liquid-surface flex flex-col justify-between rounded-3xl p-7 sm:p-10 lg:col-span-8">
           <div>
             <p className="liquid-chip liquid-chip-teal px-3.5 py-1 text-xs font-medium tracking-wide">
-              Minecraft · Roblox · Among Us
+              {communityConfig.scheduleSummary}
             </p>
             <h1
               id="hero-heading"
@@ -33,7 +32,7 @@ export default function HomePage() {
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
               {communityConfig.tagline} We run hosted sessions every{" "}
               <span className="font-medium text-text">{communityConfig.scheduleSummary}</span> with
-              clear RSVPs, dedicated game hubs, and fair standings.
+              clear RSVPs, live standings, and moderator updates.
             </p>
           </div>
 
@@ -54,6 +53,12 @@ export default function HomePage() {
               View Events
               <ArrowRightIcon className="h-4 w-4" />
             </Link>
+            <Link
+              href="/tierboard"
+              className="liquid-btn liquid-btn-ghost rounded-full px-5 py-3 text-sm text-text sm:text-base"
+            >
+              Tier Board
+            </Link>
           </div>
         </div>
 
@@ -71,9 +76,7 @@ export default function HomePage() {
                   >
                     Next Match Night
                   </h2>
-                  <span className="liquid-chip px-2.5 py-0.5 text-xs font-medium">
-                    {getGameName(nextEvent.game)}
-                  </span>
+                  <span className="liquid-chip px-2.5 py-0.5 text-xs font-medium">Upcoming</span>
                 </div>
                 <p className="mt-4 font-display text-2xl font-semibold tracking-tight text-text">
                   {nextEvent.title}
@@ -109,70 +112,6 @@ export default function HomePage() {
             </div>
           )}
         </aside>
-      </section>
-
-      {/* Main Games overview */}
-      <section aria-labelledby="games-overview-heading">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <h2
-              id="games-overview-heading"
-              className="font-display text-2xl font-semibold tracking-tight text-text sm:text-3xl"
-            >
-              Our Main Games
-            </h2>
-            <p className="mt-1.5 text-sm text-muted">
-              Jump into a dedicated hub for schedules, past results, and current standings.
-            </p>
-          </div>
-          <Link
-            href="/games"
-            className="liquid-btn liquid-btn-ghost rounded-full px-4 py-2 text-sm text-text"
-          >
-            All Game Hubs
-            <ArrowRightIcon className="h-4 w-4" />
-          </Link>
-        </div>
-
-        <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-3">
-          {communityConfig.games.map((game) => (
-            <article
-              key={game.slug}
-              className="liquid-surface group flex flex-col overflow-hidden rounded-2xl"
-            >
-              <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-text/10">
-                <Image
-                  src={game.imageSrc}
-                  alt={game.imageAlt}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-                <div
-                  className="absolute inset-0 bg-gradient-to-t from-bg/85 via-bg/25 to-transparent"
-                  aria-hidden="true"
-                />
-                <span className="liquid-chip absolute bottom-3 left-3 px-3 py-1 text-xs font-medium">
-                  {game.matchDay}
-                </span>
-              </div>
-
-              <div className="flex flex-1 flex-col justify-between p-5">
-                <div>
-                  <h3 className="font-display text-xl font-semibold text-text">{game.name}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">{game.tagline}</p>
-                </div>
-                <Link
-                  href={`/games/${game.slug}`}
-                  className="liquid-btn liquid-btn-secondary mt-5 w-full rounded-full px-4 py-2 text-sm"
-                >
-                  Open {game.name} Hub
-                  <ArrowRightIcon className="h-4 w-4" />
-                </Link>
-              </div>
-            </article>
-          ))}
-        </div>
       </section>
 
       {/* Latest News: Recent moderator announcements */}

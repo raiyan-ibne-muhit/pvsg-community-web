@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { communityConfig, getGameName } from "@/config/community";
+import { communityConfig } from "@/config/community";
 import { communityFeeds } from "@/data/feeds";
 import { formatEventDate, formatEventTime } from "@/lib/date";
 
@@ -33,19 +32,9 @@ export default function FeedsPage() {
         {posts.map((post) => (
           <article key={post.id} className="liquid-surface rounded-3xl p-6 sm:p-8">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="liquid-chip liquid-chip-teal px-3 py-1 text-xs font-medium">
-                  {post.category}
-                </span>
-                {post.relatedGame ? (
-                  <Link
-                    href={`/games/${post.relatedGame}`}
-                    className="liquid-btn liquid-btn-ghost rounded-full px-3 py-1 text-xs text-text"
-                  >
-                    {getGameName(post.relatedGame)}
-                  </Link>
-                ) : null}
-              </div>
+              <span className="liquid-chip liquid-chip-teal px-3 py-1 text-xs font-medium">
+                {post.category}
+              </span>
 
               <time
                 dateTime={post.publishedAtIso}

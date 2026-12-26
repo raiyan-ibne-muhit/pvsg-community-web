@@ -19,7 +19,7 @@ const spaceGrotesk = Space_Grotesk({
 
 export const metadata: Metadata = {
   title: {
-    default: `${communityConfig.name} — Match Nights for Minecraft, Roblox & Among Us`,
+    default: `${communityConfig.name} — Weekend Match Nights, Events & Standings`,
     template: `%s | ${communityConfig.name}`,
   },
   description: communityConfig.tagline,

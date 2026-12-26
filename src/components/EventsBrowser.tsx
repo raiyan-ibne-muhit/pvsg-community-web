@@ -1,8 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { communityConfig } from "@/config/community";
-import type { CommunityEvent, EventStatus, GameSlug } from "@/types/community";
+import type { CommunityEvent, EventStatus } from "@/types/community";
 import { EventCard } from "./EventCard";
 
 interface EventsBrowserProps {
@@ -11,41 +10,29 @@ interface EventsBrowserProps {
 
 export function EventsBrowser({ events }: EventsBrowserProps) {
   const [status, setStatus] = useState<EventStatus>("upcoming");
-  const [selectedGame, setSelectedGame] = useState<GameSlug | "all">("all");
 
   const filteredEvents = useMemo(() => {
     return events
       .filter((event) => event.status === status)
-      .filter((event) => selectedGame === "all" || event.game === selectedGame)
       .sort((a, b) => {
         const diff = new Date(a.startsAtIso).getTime() - new Date(b.startsAtIso).getTime();
         return status === "upcoming" ? diff : -diff;
       });
-  }, [events, status, selectedGame]);
+  }, [events, status]);
 
   const upcomingCount = useMemo(
-    () =>
-      events.filter(
-        (event) =>
-          event.status === "upcoming" &&
-          (selectedGame === "all" || event.game === selectedGame)
-      ).length,
-    [events, selectedGame]
+    () => events.filter((event) => event.status === "upcoming").length,
+    [events]
   );
 
   const pastCount = useMemo(
-    () =>
-      events.filter(
-        (event) =>
-          event.status === "past" &&
-          (selectedGame === "all" || event.game === selectedGame)
-      ).length,
-    [events, selectedGame]
+    () => events.filter((event) => event.status === "past").length,
+    [events]
   );
 
   return (
     <div className="space-y-6">
-      <div className="liquid-surface flex flex-col gap-4 rounded-2xl p-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="liquid-surface flex flex-wrap items-center justify-between gap-4 rounded-2xl p-4">
         <div role="tablist" aria-label="Event status" className="flex items-center gap-2">
           <button
             type="button"
@@ -81,31 +68,10 @@ export function EventsBrowser({ events }: EventsBrowserProps) {
           </button>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter events by game">
-          <button
-            type="button"
-            onClick={() => setSelectedGame("all")}
-            aria-pressed={selectedGame === "all"}
-            className={`liquid-btn rounded-full px-3.5 py-1.5 text-xs ${
-              selectedGame === "all" ? "liquid-btn-active" : "liquid-btn-ghost"
-            }`}
-          >
-            All Games
-          </button>
-          {communityConfig.games.map((game) => (
-            <button
-              key={game.slug}
-              type="button"
-              onClick={() => setSelectedGame(game.slug)}
-              aria-pressed={selectedGame === game.slug}
-              className={`liquid-btn rounded-full px-3.5 py-1.5 text-xs ${
-                selectedGame === game.slug ? "liquid-btn-active" : "liquid-btn-ghost"
-              }`}
-            >
-              {game.name}
-            </button>
-          ))}
-        </div>
+        <p className="tabular-nums text-xs text-muted">
+          Showing <span className="font-medium text-text">{filteredEvents.length}</span> {status}{" "}
+          events
+        </p>
       </div>
 
       <div
@@ -122,18 +88,11 @@ export function EventsBrowser({ events }: EventsBrowserProps) {
         ) : (
           <div className="liquid-surface rounded-2xl p-10 text-center">
             <p className="font-display text-lg font-medium text-text">
-              No {status} events match this filter.
+              No {status} events scheduled yet.
             </p>
             <p className="mt-2 text-sm text-muted">
-              Switch back to all games or toggle between upcoming and past sessions.
+              Toggle between upcoming and past sessions to review the schedule.
             </p>
-            <button
-              type="button"
-              onClick={() => setSelectedGame("all")}
-              className="liquid-btn liquid-btn-secondary mt-5 rounded-full px-4 py-2 text-sm"
-            >
-              Show All Games
-            </button>
           </div>
         )}
       </div>

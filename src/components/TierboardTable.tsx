@@ -1,16 +1,13 @@
 "use client";
 
-import Link from "next/link";
 import { useMemo, useState } from "react";
-import { communityConfig, getGameName } from "@/config/community";
-import type { GameSlug, StandingEntry } from "@/types/community";
+import type { StandingEntry } from "@/types/community";
 
 type SortKey = "rank" | "player" | "division" | "points" | "wins";
 type SortDir = "asc" | "desc";
 
 interface TierboardTableProps {
   entries: StandingEntry[];
-  lockedGame?: GameSlug;
   caption?: string;
 }
 
@@ -49,27 +46,20 @@ function SortIndicator({ active, dir }: { active: boolean; dir: SortDir }) {
 
 export function TierboardTable({
   entries,
-  lockedGame,
   caption = "PvsG Community standings table",
 }: TierboardTableProps) {
-  const [selectedGame, setSelectedGame] = useState<GameSlug | "all">(lockedGame ?? "all");
   const [sortKey, setSortKey] = useState<SortKey>("rank");
   const [sortDir, setSortDir] = useState<SortDir>("asc");
 
   const rankedEntries = useMemo<RankedStanding[]>(() => {
-    const scope = entries.filter((entry) => {
-      if (lockedGame) return entry.game === lockedGame;
-      return selectedGame === "all" || entry.game === selectedGame;
-    });
-
-    return [...scope]
+    return [...entries]
       .sort((a, b) => b.points - a.points || b.wins - a.wins || a.player.localeCompare(b.player))
       .map((entry, idx) => ({
         ...entry,
         rank: idx + 1,
         winRate: entry.matches > 0 ? Math.round((entry.wins / entry.matches) * 100) : 0,
       }));
-  }, [entries, lockedGame, selectedGame]);
+  }, [entries]);
 
   const sortedRows = useMemo(() => {
     const multiplier = sortDir === "asc" ? 1 : -1;
@@ -79,18 +69,15 @@ export function TierboardTable({
           return (a.rank - b.rank) * multiplier;
         case "player":
           return a.player.localeCompare(b.player) * multiplier;
-        case "division": {
-          const aLabel = lockedGame ? a.division : `${getGameName(a.game)} ${a.division}`;
-          const bLabel = lockedGame ? b.division : `${getGameName(b.game)} ${b.division}`;
-          return aLabel.localeCompare(bLabel) * multiplier;
-        }
+        case "division":
+          return a.division.localeCompare(b.division) * multiplier;
         case "points":
           return (a.points - b.points) * multiplier;
         case "wins":
           return (a.wins - b.wins || a.winRate - b.winRate) * multiplier;
       }
     });
-  }, [rankedEntries, sortKey, sortDir, lockedGame]);
+  }, [rankedEntries, sortKey, sortDir]);
 
   const handleSort = (nextKey: SortKey) => {
     if (sortKey === nextKey) {
@@ -108,45 +95,14 @@ export function TierboardTable({
 
   return (
     <div className="space-y-4">
-      {!lockedGame ? (
-        <div
-          className="liquid-surface flex flex-wrap items-center justify-between gap-3 rounded-2xl p-4"
-          role="group"
-          aria-label="Filter tier board by game"
-        >
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setSelectedGame("all")}
-              aria-pressed={selectedGame === "all"}
-              className={`liquid-btn rounded-full px-3.5 py-1.5 text-xs ${
-                selectedGame === "all" ? "liquid-btn-active" : "liquid-btn-ghost"
-              }`}
-            >
-              All Games
-            </button>
-            {communityConfig.games.map((game) => (
-              <button
-                key={game.slug}
-                type="button"
-                onClick={() => setSelectedGame(game.slug)}
-                aria-pressed={selectedGame === game.slug}
-                className={`liquid-btn rounded-full px-3.5 py-1.5 text-xs ${
-                  selectedGame === game.slug ? "liquid-btn-active" : "liquid-btn-ghost"
-                }`}
-              >
-                {game.name}
-              </button>
-            ))}
-          </div>
-          <p className="tabular-nums text-xs text-muted">
-            Showing <span className="font-medium text-text">{sortedRows.length}</span> players
-          </p>
-        </div>
-      ) : null}
+      <div className="flex items-center justify-end px-1">
+        <p className="tabular-nums text-xs text-muted">
+          Showing <span className="font-medium text-text">{sortedRows.length}</span> players
+        </p>
+      </div>
 
       <div className="liquid-surface overflow-x-auto rounded-2xl">
-        <table className="w-full min-w-[640px] border-collapse text-left text-sm">
+        <table className="w-full min-w-[600px] border-collapse text-left text-sm">
           <caption className="sr-only">{caption}</caption>
           <thead>
             <tr className="border-b border-text/15 bg-bg/45">
@@ -182,7 +138,7 @@ export function TierboardTable({
                     sortKey === "division" ? "liquid-btn-active" : "liquid-btn-ghost"
                   }`}
                 >
-                  {lockedGame ? "Division" : "Game / Division"}
+                  Division
                   <SortIndicator active={sortKey === "division"} dir={sortDir} />
                 </button>
               </th>
@@ -226,19 +182,9 @@ export function TierboardTable({
                 </td>
                 <td className="px-6 py-4 font-medium text-text">{row.player}</td>
                 <td className="px-6 py-4">
-                  <div className="flex flex-wrap items-center gap-2">
-                    {!lockedGame ? (
-                      <Link
-                        href={`/games/${row.game}`}
-                        className="liquid-btn liquid-btn-ghost rounded-full px-2.5 py-1 text-xs text-text"
-                      >
-                        {getGameName(row.game)}
-                      </Link>
-                    ) : null}
-                    <span className="liquid-chip px-2.5 py-1 text-xs text-muted">
-                      {row.division}
-                    </span>
-                  </div>
+                  <span className="liquid-chip px-2.5 py-1 text-xs text-muted">
+                    {row.division}
+                  </span>
                 </td>
                 <td className="tabular-nums px-6 py-4 text-right font-semibold text-teal">
                   {row.points.toLocaleString("en-US")}
